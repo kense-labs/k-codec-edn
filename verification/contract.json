@@ -1,0 +1,8 @@
+{
+  "scope": "Clojure EDN (Extensible Data Notation) 表达式解析，支持向量 []、映射 {}、列表 ()、关键字 :kw、字符串与整数，校验配对括号。",
+  "domain": "覆盖向量/映射/列表嵌套、括号错配、未闭合字符串与非法关键字共 32 组样本。",
+  "mutant": [
+    "if depth == 0 || stack[depth - 1] != b {",
+    "if depth == 0 && stack[0] != b {"
+  ]
+}
