@@ -1,4 +1,4 @@
-namespace core;
+namespace codec_edn_core;
 
 import std;
 

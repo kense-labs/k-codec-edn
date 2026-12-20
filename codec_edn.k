@@ -1,7 +1,7 @@
 namespace codec_edn;
 
 import std;
-import .internal.core;
+import .internal.codec_edn_core;
 
 struct EdnStats {
     atoms:       i64 = 0,
@@ -23,7 +23,7 @@ fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
     var p:     i64    = 0;
     while p < src.len {
         let b = src[p];
-        if core::is_ws(b) {
+        if codec_edn_core::is_ws(b) {
             p += 1;
             continue;
         }
@@ -50,12 +50,12 @@ fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
         } else if b == 58 {
             p += 1;
             let st = p;
-            while p < src.len && core::is_sym(src[p]) { p += 1; }
+            while p < src.len && codec_edn_core::is_sym(src[p]) { p += 1; }
             if p == st { return 3; }
             next.keywords += 1;
             next.atoms += 1;
-        } else if core::is_sym(b) {
-            while p < src.len && core::is_sym(src[p]) { p += 1; }
+        } else if codec_edn_core::is_sym(b) {
+            while p < src.len && codec_edn_core::is_sym(src[p]) { p += 1; }
             next.atoms += 1;
         } else {
             return 3;
