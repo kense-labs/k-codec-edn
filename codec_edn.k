@@ -16,7 +16,7 @@ inline fn edn_diagnostic(rc: i64) -> const u8[:] {
     return "invalid_token";
 }
 
-fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
+inline fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
     var next = EdnStats { .. };
     var stack: u8[32] = [0; 32];
     var depth: i64    = 0;
@@ -29,7 +29,7 @@ fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
         }
         if b == 91 || b == 123 || b == 40 {
             if depth >= 32 { return 1; }
-            stack[(depth) & 31] = if b == 91 { 93 } else if b == 123 { 125 } else { 41 };
+            stack[depth & 31] = if b == 91 { 93 } else if b == 123 { 125 } else { 41 };
             depth += 1;
             next.collections += 1;
             p += 1;
@@ -66,4 +66,61 @@ fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
     }
     out = next;
     return 0;
+}
+
+inline fn is_valid_edn(src: const u8[:]) -> bool {
+    var st = EdnStats { .. };
+    return parse_form(src, st) == 0;
+}
+
+inline fn encode_keyword(name: const u8[:], out: u8[>..]&) -> bool {
+    if name.len == 0 {
+        return false;
+    }
+    for i in name.len {
+        if !codec_edn_core::is_sym(name[i]) {
+            return false;
+        }
+    }
+    out.push(58);
+    for i in name.len {
+        out.push(name[i]);
+    }
+    return true;
+}
+
+inline fn encode_string(s: const u8[:], out: u8[>..]&) {
+    out.push(34);
+    for i in s.len {
+        let b = s[i];
+        if b == 34 || b == 92 {
+            out.push(92);
+        }
+        out.push(b);
+    }
+    out.push(34);
+}
+
+inline fn encode_int(val: i64, out: u8[>..]&) {
+    if val == 0 {
+        out.push(48);
+        return;
+    }
+    var v = val;
+    if v < 0 {
+        out.push(45);
+        v = -v;
+    }
+    var digits: u8[20] = [0; 20];
+    var n: i64 = 0;
+    while v > 0 {
+        digits[n] = (48 + (v % 10)) as u8;
+        n += 1;
+        v = v / 10;
+    }
+    var i = n - 1;
+    while i >= 0 {
+        out.push(digits[i]);
+        i -= 1;
+    }
 }

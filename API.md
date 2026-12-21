@@ -3,8 +3,12 @@
 建议导入名为 `codec_edn`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_form(input, options) -> Result
-edn_diagnostic(error) -> Diagnostic
+parse_form(src: const u8[:], out: EdnStats&) -> i64
+is_valid_edn(src: const u8[:]) -> bool
+encode_keyword(name: const u8[:], out: u8[>..]&) -> bool
+encode_string(s: const u8[:], out: u8[>..]&)
+encode_int(val: i64, out: u8[>..]&)
+edn_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

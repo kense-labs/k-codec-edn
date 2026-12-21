@@ -30,4 +30,17 @@ fn main() {
             }
         }
     }
+    var doc: u8[>..] = [];
+    doc.push(123);
+    let k1 = codec_edn::encode_keyword("name", doc);
+    doc.push(32);
+    codec_edn::encode_string("a\"b", doc);
+    doc.push(32);
+    let k2 = codec_edn::encode_keyword("n", doc);
+    doc.push(32);
+    codec_edn::encode_int(-42, doc);
+    doc.push(125);
+    var st = codec_edn::EdnStats { .. };
+    let rc = codec_edn::parse_form(doc[..], st);
+    law(idx, true, k1 && k2 && rc == 0 && codec_edn::is_valid_edn(doc[..]), st.collections == 1 && st.keywords == 2 && st.atoms == 4);
 }
