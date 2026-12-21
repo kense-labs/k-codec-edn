@@ -9,7 +9,7 @@ struct EdnStats {
     collections: i64 = 0,
 }
 
-fn edn_diagnostic(rc: i64) -> const u8[:] {
+inline fn edn_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unmatched_delimiter"; }
     if rc == 2 { return "unterminated_string"; }
@@ -29,7 +29,7 @@ fn parse_form(src: const u8[:], out: EdnStats&) -> i64 {
         }
         if b == 91 || b == 123 || b == 40 {
             if depth >= 32 { return 1; }
-            stack[depth] = if b == 91 { 93 } else if b == 123 { 125 } else { 41 };
+            stack[(depth) & 31] = if b == 91 { 93 } else if b == 123 { 125 } else { 41 };
             depth += 1;
             next.collections += 1;
             p += 1;
