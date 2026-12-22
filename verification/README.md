@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5d61b81133b7c8202d29a50779e894a6f53dfb5a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `50997d3ec6c76c98541041163ed44ec024c4296c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Clojure EDN (Extensible Data Notation) 表达式解析，支持向量 []、映射 {}、列表 ()、关键字 :kw、字符串与整数，校验配对括号。
-- [独立判据及枚举](model.k) 生成 36 个观察值，期望为真的有 3 个，为假的有 33 个。
+- [独立判据及枚举](model.k) 生成 37 个观察值，期望为真的有 4 个，为假的有 33 个。
 - 输入边界为覆盖向量/映射/列表嵌套、括号错配、未闭合字符串与非法关键字共 32 组样本。
-- 契约文件 SHA-256 为 `a83af2a0776abb428f65b83db37528133a1a3db10245ad21ae19ed2423e5c474`。
+- 契约文件 SHA-256 为 `befa453153ac1c4c5359edd866c50c90eda5d8175ee9efc7ef50572092804752`。
 
 ## 结果
 
 ```text
-states: 71 generated, 36 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=35 Evaluate=35
-VERDICT: PASS
 states: 73 generated, 37 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=36 Evaluate=36
+VERDICT: PASS
+states: 75 generated, 38 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=37 Evaluate=37
 VERDICT: PASS
 ```
 
