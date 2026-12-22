@@ -4,5 +4,12 @@
   "mutant": [
     "if depth == 0 || stack[depth - 1] != b {",
     "if depth == 0 && stack[0] != b {"
-  ]
+  ],
+  "verifiedBounds": {
+    "full": 37,
+    "prefix": 36,
+    "previousFull": 36,
+    "previousSource": "5d61b81133b7c8202d29a50779e894a6f53dfb5a",
+    "preservedRowsSha256": "f6e433aec37b18b422d283ee3ced48aca88755f86ad5cc076662f6f63d3c6929"
+  }
 }
